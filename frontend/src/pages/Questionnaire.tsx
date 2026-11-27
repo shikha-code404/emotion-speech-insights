@@ -129,7 +129,7 @@ export default function Questionnaire() {
                   aria-valuemax={items.length}
                   aria-valuenow={answered}
                 >
-                  <div className="h-full bg-teal-500 transition-all" style={{ width: `${(answered / items.length) * 100}%` }} />
+                  <div className="h-full rounded-full bg-gradient-to-r from-brand-violet to-brand-cyan shadow-[0_0_12px_rgba(139,92,246,0.6)] transition-all" style={{ width: `${(answered / items.length) * 100}%` }} />
                 </div>
               </div>
 
@@ -144,7 +144,7 @@ export default function Questionnaire() {
                   return (
                     <fieldset
                       key={item.id}
-                      className={`rounded-xl border p-4 ${isMissing ? "border-teal-600 bg-teal-50" : "border-line"}`}
+                      className={`rounded-2xl border p-4 ${isMissing ? "border-teal-600 bg-teal-50" : "border-line bg-paper-2/40"}`}
                       aria-describedby={isMissing ? `${item.id}-err` : undefined}
                       data-testid={`item-${item.id}`}
                     >
@@ -164,7 +164,7 @@ export default function Questionnaire() {
                             <label
                               key={opt.value}
                               htmlFor={id}
-                              className={`flex cursor-pointer items-start gap-3 rounded-lg border px-3 py-2.5 ${
+                              className={`flex cursor-pointer items-start gap-3 rounded-xl border px-3 py-2.5 transition ${
                                 checked ? "border-teal-600 bg-teal-50" : "border-line hover:bg-sand-100"
                               } has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-teal-600`}
                             >

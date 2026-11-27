@@ -52,10 +52,23 @@ export function Waveform({ peaks }: { peaks: number[] }) {
   const h = 80;
   const bw = w / peaks.length;
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="h-20 w-full" role="img" aria-label="Waveform of your clip" data-testid="waveform">
+    <svg
+      viewBox={`0 0 ${w} ${h}`}
+      preserveAspectRatio="none"
+      className="h-24 w-full drop-shadow-[0_0_10px_rgba(139,92,246,0.55)]"
+      role="img"
+      aria-label="Waveform of your clip"
+      data-testid="waveform"
+    >
+      <defs>
+        <linearGradient id="waveform-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#8b5cf6" />
+          <stop offset="100%" stopColor="#06b6d4" />
+        </linearGradient>
+      </defs>
       {peaks.map((p, i) => {
         const bh = Math.max(2, p * (h - 4));
-        return <rect key={i} x={i * bw + 1} y={(h - bh) / 2} width={Math.max(1, bw - 2)} height={bh} rx={1.5} className="fill-teal-500" />;
+        return <rect key={i} x={i * bw + 1} y={(h - bh) / 2} width={Math.max(1, bw - 2)} height={bh} rx={1.5} fill="url(#waveform-grad)" />;
       })}
     </svg>
   );

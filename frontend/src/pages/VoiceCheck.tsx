@@ -4,6 +4,7 @@ import { useSession } from "../state/session";
 import { ConsentCheckbox, ErrorNotice, NextStepPanel } from "../components/common";
 import { ProgressSteps } from "../components/ProgressSteps";
 import { Waveform, formatSeconds, useDecodedAudio } from "../components/Waveform";
+import { MicIcon } from "../components/icons";
 
 const MIN_S = 5;
 const MAX_S = 15;
@@ -237,6 +238,7 @@ export default function VoiceCheck() {
           {!clip && mode === "choose" && (
             <div className="flex flex-col gap-3 sm:flex-row">
               <button ref={firstChoiceRef} type="button" className="btn-primary" onClick={() => setMode("record")}>
+                <MicIcon width={18} height={18} />
                 Record with microphone
               </button>
               <button type="button" className="btn-secondary" onClick={() => setMode("upload")}>
@@ -264,12 +266,21 @@ export default function VoiceCheck() {
                 </>
               ) : (
                 <div className="space-y-4">
+                  <div className="flex justify-center py-4" aria-hidden>
+                    <span className="relative flex h-24 w-24 items-center justify-center">
+                      <span className="absolute inset-0 rounded-full bg-gradient-to-br from-brand-violet to-brand-cyan motion-safe:animate-pulse-ring" />
+                      <span className="absolute inset-0 rounded-full bg-gradient-to-br from-brand-violet to-brand-cyan opacity-40 blur-xl" />
+                      <span className="relative flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-brand-violet to-brand-cyan text-white shadow-2xl shadow-brand-violet/40">
+                        <MicIcon width={40} height={40} strokeWidth={1.6} />
+                      </span>
+                    </span>
+                  </div>
                   <p className="flex items-center gap-2 font-medium text-teal-800" aria-live="polite">
                     <span className="h-3 w-3 animate-pulse rounded-full bg-teal-600" aria-hidden />
                     Recording… <span data-testid="rec-elapsed">{seconds}</span> s of {MAX_S}
                   </p>
                   <div className="h-2 overflow-hidden rounded-full bg-sand-200" aria-hidden>
-                    <div className="h-full bg-teal-500 transition-all" style={{ width: `${Math.min(100, (elapsed / MAX_S) * 100)}%` }} />
+                    <div className="h-full bg-gradient-to-r from-brand-violet to-brand-cyan transition-all" style={{ width: `${Math.min(100, (elapsed / MAX_S) * 100)}%` }} />
                   </div>
                   <div className="flex flex-col gap-3 sm:flex-row">
                     <button type="button" className="btn-primary" onClick={stopRecording} disabled={elapsed < MIN_S}>
@@ -299,7 +310,7 @@ export default function VoiceCheck() {
                 id="audio-file"
                 type="file"
                 accept="audio/*,.wav,.mp3,.webm,.ogg,.m4a"
-                className="block w-full text-ink-soft file:mr-4 file:rounded-lg file:border-0 file:bg-teal-600 file:px-4 file:py-2 file:text-white"
+                className="block w-full text-ink-soft file:mr-4 file:cursor-pointer file:rounded-xl file:border-0 file:bg-gradient-to-r file:from-[#7c3aed] file:to-[#0e7490] file:px-4 file:py-2 file:font-semibold file:text-white"
                 onChange={(e) => onFile(e.target.files?.[0])}
               />
               <button type="button" className="btn-secondary" onClick={() => setMode("choose")}>
@@ -321,9 +332,9 @@ export default function VoiceCheck() {
               ) : decoded.failed ? (
                 <p className="text-sm text-ink-muted">A waveform preview isn't available for this file type, but it can still be analysed.</p>
               ) : (
-                <div className="h-20 animate-pulse rounded bg-sand-100" aria-hidden />
+                <div className="h-24 animate-pulse rounded-xl bg-sand-100" aria-hidden />
               )}
-              <audio controls src={clip.url} className="w-full" aria-label="Play back your clip" />
+              <audio controls src={clip.url} className="w-full rounded-xl" aria-label="Play back your clip" />
               <div className="flex flex-col gap-3 sm:flex-row">
                 <button ref={analyseRef} type="button" className="btn-primary" onClick={analyse} disabled={busy}>
                   Analyse this clip

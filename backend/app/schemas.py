@@ -56,6 +56,8 @@ class ModelInfoResponse(BaseModel):
     corpora: List[str]
     metrics: Dict[str, object]
     limitations: List[str]
+    training: Optional[Dict[str, object]] = Field(
+        None, description="Training-set facts from the model card, e.g. clips and speakers (absent for older models).")
     survey: SurveyModuleInfo
 
 

@@ -15,7 +15,7 @@ export function ProgressSteps({ steps, current }: { steps: Step[]; current: numb
               aria-hidden
               className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
                 status === "done"
-                  ? "bg-teal-600 text-white"
+                  ? "bg-gradient-to-br from-[#7c3aed] to-[#0e7490] text-white"
                   : status === "active"
                     ? "border-2 border-teal-600 text-teal-700"
                     : "border border-line text-ink-muted"

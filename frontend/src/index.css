@@ -2,19 +2,102 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme tokens (RGB triplets). Every text/background pair used is at least 4.5:1 in both themes. */
+:root,
+.light {
+  color-scheme: light;
+  --paper: 246 247 252;
+  --paper-2: 238 240 250;
+  --card: 255 255 255;
+  --line: 222 225 238;
+  --ink: 17 20 45;
+  --ink-soft: 61 66 98;
+  --ink-muted: 92 98 130;
+  --sand-100: 238 240 248;
+  --sand-200: 226 229 241;
+  --a-50: 243 240 255;
+  --a-100: 233 226 255;
+  --a-200: 214 202 254;
+  --a-300: 180 160 250;
+  --a-400: 150 120 245;
+  --a-500: 124 58 237;
+  --a-600: 109 40 217;
+  --a-700: 91 33 182;
+  --a-800: 76 29 149;
+  --grad-text-from: #6d28d9;
+  --grad-text-to: #0e7490;
+  --glow: 124 58 237;
+}
+
+.dark {
+  color-scheme: dark;
+  --paper: 5 8 22;
+  --paper-2: 11 16 35;
+  --card: 15 21 46;
+  --line: 39 47 82;
+  --ink: 236 239 250;
+  --ink-soft: 190 197 220;
+  --ink-muted: 150 158 186;
+  --sand-100: 20 27 56;
+  --sand-200: 30 38 72;
+  --a-50: 27 23 66;
+  --a-100: 36 30 86;
+  --a-200: 70 56 140;
+  --a-300: 99 82 190;
+  --a-400: 129 110 240;
+  --a-500: 139 92 246;
+  --a-600: 167 139 250;
+  --a-700: 196 181 253;
+  --a-800: 221 214 254;
+  --grad-text-from: #a78bfa;
+  --grad-text-to: #22d3ee;
+  --glow: 139 92 246;
+}
+
 @layer base {
   html { @apply bg-paper text-ink antialiased; }
-  body { @apply bg-paper min-h-screen; }
+  body {
+    @apply min-h-screen bg-paper;
+    background-image:
+      radial-gradient(60rem 40rem at 85% -10%, rgb(var(--glow) / 0.12), transparent 60%),
+      radial-gradient(50rem 35rem at -10% 20%, rgb(6 182 212 / 0.08), transparent 60%),
+      linear-gradient(180deg, rgb(var(--paper)), rgb(var(--paper-2)));
+    background-repeat: no-repeat;
+  }
   :focus-visible { @apply outline outline-2 outline-offset-2 outline-teal-600; }
+  ::selection { background: rgb(var(--a-300) / 0.4); }
 }
 
 @layer components {
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-base font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-primary { @apply btn bg-teal-600 text-white hover:bg-teal-700; }
-  .btn-secondary { @apply btn border border-line bg-card text-ink hover:bg-sand-100; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-base font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
+  /* Gradient stops darkened from the brand pair (#8b5cf6 -> #06b6d4) so white text stays above 5:1. */
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-[#7c3aed] to-[#0e7490] text-white shadow-lg shadow-[#7c3aed]/25;
+    @apply hover:shadow-xl hover:shadow-[#7c3aed]/40 hover:brightness-110 enabled:active:scale-[0.98];
+  }
+  .btn-secondary { @apply btn border border-line bg-card/40 text-ink backdrop-blur hover:border-teal-400 hover:bg-teal-50; }
   .btn-ghost { @apply btn text-teal-700 hover:bg-teal-50; }
-  .card { @apply rounded-2xl border border-line bg-card p-5 shadow-sm sm:p-6; }
-  .h1 { @apply text-2xl font-semibold tracking-tight sm:text-3xl; }
+
+  .card {
+    @apply rounded-3xl border border-line bg-card/70 p-5 shadow-xl shadow-black/5 backdrop-blur-xl transition-shadow duration-300 sm:p-7;
+  }
+  .card-hover { @apply hover:border-teal-300/60 hover:shadow-[0_0_40px_-8px_rgb(var(--glow)/0.45)]; }
+
+  .icon-tile {
+    @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-violet to-brand-cyan text-white shadow-lg shadow-brand-violet/30;
+  }
+  .text-gradient {
+    background-image: linear-gradient(90deg, var(--grad-text-from), var(--grad-text-to));
+    @apply bg-clip-text text-transparent;
+  }
+  .pill { @apply inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-sm font-medium text-teal-800; }
+
+  .h1 { @apply text-3xl font-bold tracking-tight sm:text-4xl; }
   .h2 { @apply text-xl font-semibold; }
+  .section-title { @apply text-2xl font-bold tracking-tight sm:text-3xl; }
   .prose-body p { @apply mb-3 leading-relaxed text-ink-soft; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

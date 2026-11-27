@@ -84,6 +84,7 @@ python -m ml.src.compare_wav2vec                   # Wav2Vec 2.0 frozen-backbone
 python -m ml.src.compare_wav2vec --experiments D --stages train   # same, in the deployed setting
 python -m ml.src.selection_report                  # calibration, ECE, per-class recall, confusion pairs
 python -m ml.src.export_wav2vec                    # selected model -> ml/artifacts/ser-w2v2-v2
+python -m ml.src.export_web_summary                # model comparison for the website's Research page
 python -m ml.src.survey.train_lifestyle            # survey analysis + ml/artifacts/survey-v1/questions.json
 ```
 

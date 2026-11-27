@@ -87,7 +87,7 @@ def model_info() -> ModelInfoResponse:
     m = model.meta
     return ModelInfoResponse(
         version=m["version"], model_family=m["model_family"], labels=m["labels"], corpora=m["corpora"],
-        metrics=m["metrics"], limitations=m["limitations"], survey=survey.survey_info(),
+        metrics=m["metrics"], limitations=m["limitations"], training=m.get("training"), survey=survey.survey_info(),
     )
 
 

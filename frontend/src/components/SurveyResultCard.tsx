@@ -1,30 +1,31 @@
 // Survey module card: DASS-21 self-report screening result.
 import type { SubscaleResult, SurveyScoreResponse } from "../types/api";
 import { NotDiagnosisNote } from "./common";
+import { ClipboardIcon } from "./icons";
+import { useTheme } from "../state/theme";
 
-// Calm single-hue ramp (light -> deep teal). No red for any band; each band is always labelled in text.
-const BAND_FILL = ["#d9ece9", "#b3d6d1", "#86bcb5", "#5d9f97", "#3f827b"];
-const BAND_TEXT = ["#245550", "#245550", "#1b403c", "#ffffff", "#ffffff"];
+// Band colours: a calm indigo/violet ramp from the theme palette. No red for any band; each band is always labelled in text.
 
 function BandScale({ s, max }: { s: SubscaleResult; max: number }) {
+  const { palette } = useTheme();
   const span = max + 1;
   const marker = ((s.score + 0.5) / span) * 100;
   return (
     <div>
       <div className="relative pt-7" aria-hidden>
         <div
-          className="absolute top-0 -translate-x-1/2 whitespace-nowrap rounded bg-ink px-1.5 py-0.5 text-xs font-semibold text-white"
+          className="absolute top-0 -translate-x-1/2 whitespace-nowrap rounded-md bg-ink px-1.5 py-0.5 text-xs font-semibold text-paper"
           style={{ left: `clamp(16px, ${marker}%, calc(100% - 16px))` }}
         >
           {s.score}
         </div>
         <div className="absolute top-5 h-2 w-0.5 -translate-x-1/2 bg-ink" style={{ left: `${marker}%` }} />
-        <div className="flex h-7 overflow-hidden rounded-md">
+        <div className="flex h-7 overflow-hidden rounded-lg">
           {s.bands.map((b, i) => (
             <div
               key={b.band}
-              className="flex items-center justify-center border-r-2 border-card text-[11px] font-medium last:border-r-0"
-              style={{ width: `${((b.max - b.min + 1) / span) * 100}%`, background: BAND_FILL[i], color: BAND_TEXT[i] }}
+              className="flex items-center justify-center border-r-2 border-paper-2 text-[11px] font-medium last:border-r-0"
+              style={{ width: `${((b.max - b.min + 1) / span) * 100}%`, background: palette.bandFill[i], color: palette.bandText[i] }}
               title={`${b.band}: ${b.min}–${b.max}`}
             >
               {/* In-bar labels only where they fit; the full band list is always printed below. */}
@@ -66,13 +67,16 @@ export function SurveyResultCard({ result }: { result: SurveyScoreResponse }) {
   const tied = result.tied_states.length > 1;
   return (
     <article className="card" aria-labelledby="survey-card-title" data-testid="survey-card">
-      <p className="text-sm font-medium uppercase tracking-wide text-teal-700">Wellbeing questionnaire</p>
-      <h2 id="survey-card-title" className="h2 mt-1">
+      <div className="flex items-center gap-3">
+        <span className="icon-tile"><ClipboardIcon /></span>
+        <p className="text-sm font-semibold uppercase tracking-wide text-teal-700">Wellbeing questionnaire</p>
+      </div>
+      <h2 id="survey-card-title" className="h2 mt-4">
         DASS-21 self-report screening result
       </h2>
       <p className="mt-1 text-ink-soft">Based only on your own answers about the past week. Each scale runs from 0 to {result.max_score}.</p>
 
-      <p className="mt-4 rounded-lg bg-teal-50 px-4 py-3 font-medium text-teal-800" data-testid={tied ? "survey-tie" : "survey-summary"}>
+      <p className="mt-4 rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 font-medium text-teal-800" data-testid={tied ? "survey-tie" : "survey-summary"}>
         {summary(result)}
       </p>
 
@@ -92,7 +96,7 @@ export function SurveyResultCard({ result }: { result: SurveyScoreResponse }) {
       </div>
 
       {result.supportive_message && (
-        <p className="mt-6 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-teal-800" data-testid="supportive-message">
+        <p className="mt-6 rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 text-teal-800" data-testid="supportive-message">
           {result.supportive_message}
         </p>
       )}

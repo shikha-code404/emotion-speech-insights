@@ -42,6 +42,7 @@ export interface ModelInfoResponse {
   corpora: string[];
   metrics: Record<string, unknown>;
   limitations: string[];
+  training?: Record<string, unknown> | null; // e.g. { clips, speakers } from the model card
   survey: SurveyModuleInfo;
 }
 

@@ -64,6 +64,7 @@ def load_model(model_dir: Path | str = settings.MODEL_DIR) -> Optional[SpeechMod
         card = json.loads(card_path.read_text(encoding="utf-8"))
         fmt = card["format"]
         meta = {k: card[k] for k in META_KEYS}
+        meta["training"] = card.get("training")  # optional: clip and speaker counts for /api/model-info
         sr = int(meta["sample_rate"])
         if fmt == "sklearn-joblib":
             predict = _sklearn_predictor(joblib.load(d / card["files"]["model"]), meta["labels"], sr)
