@@ -98,7 +98,7 @@ export default function Home() {
               </Link>
             </div>
             <ul className="mt-8 flex flex-col gap-3 text-sm text-ink-soft sm:flex-row sm:flex-wrap sm:gap-x-6">
-              {["Speaker-independent evaluation", "Audio deleted after analysis", "No account or data storage"].map((t) => (
+              {["Speaker-independent evaluation", "Audio deleted after analysis", "No account needed for either check"].map((t) => (
                 <li key={t} className="flex items-center gap-2">
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-teal-50 text-teal-700">
                     <CheckIcon width={13} height={13} strokeWidth={2.6} />
@@ -146,7 +146,8 @@ export default function Home() {
           <span className="icon-tile"><ShieldIcon /></span>
           <p className="text-ink-soft">
             <span className="font-semibold text-ink">Your privacy:</span> recordings are deleted on the server right after
-            analysis, questionnaire answers are never stored, and your results disappear when you leave the results page.{" "}
+            analysis, questionnaire answers are never stored, and your results disappear when you leave the results page. A
+            questionnaire result is saved only if you choose to share it with a professional.{" "}
             <Link to="/privacy" className="font-medium text-teal-700 underline underline-offset-2">
               Read the privacy details
             </Link>
@@ -184,7 +185,8 @@ export default function Home() {
           </Reveal>
           <Reveal>
             <Feature icon={<ShieldIcon />} title="Privacy by design">
-              Consent first, audio processed temporarily and deleted, nothing stored.
+              Consent first, and audio is processed temporarily and deleted. Nothing is saved unless you choose to share a
+              questionnaire result.
             </Feature>
           </Reveal>
           <Reveal delay={0.05}>

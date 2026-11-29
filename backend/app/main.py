@@ -1,4 +1,4 @@
-"""FastAPI app: speech-emotion and DASS-21 questionnaire endpoints.
+"""FastAPI app: speech-emotion, DASS-21 questionnaire, and professional-support endpoints (accounts.py).
 
 The two modules are independent: no endpoint combines their results.
 
@@ -16,7 +16,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from backend.app import inference, survey
+from backend.app import accounts, inference, share_token, survey
 from backend.app.audio import ffmpeg_path
 from backend.app.config import settings
 from backend.app.errors import (
@@ -56,10 +56,11 @@ app = FastAPI(title="Vocal emotion & DASS-21 screening API", version="1.0", life
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.ALLOWED_ORIGINS,
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "DELETE"],
     allow_headers=["*"],
 )
 app.add_exception_handler(SERError, ser_error_handler)
+app.include_router(accounts.router)
 
 
 @app.exception_handler(RequestValidationError)
@@ -114,4 +115,7 @@ def survey_questions() -> SurveyQuestionsResponse:
 def survey_score(body: SurveyScoreRequest) -> SurveyScoreResponse:
     if not body.consent:
         raise ConsentRequired()
-    return survey.score(body.answers)
+    result = survey.score(body.answers)
+    if settings.accounts_enabled:
+        result.share_token = share_token.issue(result)
+    return result

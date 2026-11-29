@@ -10,7 +10,7 @@ A learning prototype with two independent modules:
    diagnosis**.
 
 The two results are always shown separately and **never combined**. Neither module is a diagnostic tool. Audio is
-deleted on the server right after analysis; answers and results are never stored and live only in the browser tab
+deleted on the server right after analysis; answers are never stored, and results live only in the browser tab
 until you leave the results page.
 
 | Part | Stack | Folder |
@@ -23,6 +23,11 @@ Project rules (speaker-disjoint evaluation, no leakage, one copy of preprocessin
 [CLAUDE.md](CLAUDE.md). The original specification and its scope addendum are in
 [docs/blueprint.md](docs/blueprint.md).
 
+**Optional professional support** (needs a free Supabase project): a directory of verified professionals with
+helplines, and accounts that let a user share **only** the DASS-21 scores, bands and date with an approved
+professional, revocably. Voice results and audio are never shared. Setup, access rules and testing:
+[supabase/README.md](supabase/README.md).
+
 ---
 
 ## Repository layout
@@ -30,6 +35,7 @@ Project rules (speaker-disjoint evaluation, no leakage, one copy of preprocessin
 ```
 frontend/          website: src/pages, src/components, src/services/api.ts, e2e/ (Playwright)
 backend/           API: app/ (routes, inference, survey scoring), tests/, requirements*.txt
+supabase/          professional support: database rules (migrations/), dev seed, local test stack
 ml/                src/ (preprocessing, features, models, training, evaluation), tests/,
                    data/raw/ (datasets, git-ignored), artifacts/ (trained models; the Wav2Vec backbone,
                    caches and release tarball are git-ignored), reports/ (metrics, plots,
@@ -102,6 +108,7 @@ Tests:
 ```powershell
 python -m pytest                                    # backend/tests + ml/tests (scoring, leakage, folds, API, privacy)
 cd frontend; npx playwright install chromium; npm run e2e   # end-to-end, starts both servers itself
+npm run e2e:sharing                                 # accounts and sharing (first: npm install in supabase/local)
 ```
 
 ---
@@ -148,6 +155,13 @@ Base URL: `http://localhost:8000` locally. Errors return `{"error_code": "...", 
 | `POST /api/analyze` | multipart: `audio` (WAV/MP3/WebM/OGG/M4A, ≤ 10 MB, 1–30 s), `consent=true`. Returns `predicted_emotion`, `confidence`, `scores[]`, `uncertainty` (low / moderate / high), `model_version`, `audio_duration_seconds`, `notice` |
 | `GET /api/survey/questions` | the 21 items, the 0–3 answer scale and instructions ("over the past week") |
 | `POST /api/survey/score` | JSON `{"consent": true, "answers": {"q1": 0..3, …, "q21": 0..3}}`. Returns the three subscales with score, band and band ranges, `dominant_state`, `tied_states`, `supportive_message`, `notice` |
+| `GET /api/professionals` | verified directory entries (no login) |
+| `GET /api/me`, `DELETE /api/me` | the logged-in account; delete account and data (`{"confirm": "DELETE"}`) |
+| `GET /api/doctors`, `POST /api/shares`, `GET /api/shares`, `POST /api/shares/{id}/revoke` | users: choose an approved professional, share a signed result with consent, list and revoke |
+| `GET /api/doctor/results`, `GET /api/doctor/results/{id}`, `POST /api/doctor/results/{id}/notes` | approved professionals: active shares addressed to them, and notes |
+| `GET /api/admin/doctors`, `POST /api/admin/doctors/{id}/decision` | administrators: approve or reject, with a log |
+
+Endpoints other than the directory need `Authorization: Bearer <Supabase access token>`.
 
 Error codes:
 - **Speech:** `consent_required`, `file_too_large`, `unsupported_format`, `audio_too_short`, `audio_too_long`,
@@ -178,6 +192,9 @@ Production environment variables:
 | `MAX_DURATION_S` | Space variable | `30` |
 | `ALLOWED_ORIGINS` | Space variable | `https://<your-project>.vercel.app` (exact origin; `*` is refused) |
 | `VITE_API_URL` | Vercel env var (build time) | `https://<hf-username>-<space-name>.hf.space` |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | Space variables (optional) | from the Supabase project |
+| `SUPABASE_SERVICE_ROLE_KEY` | Space **Secret** (optional) | secret; never in the website or git |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | Vercel env vars (optional) | public values of the same project |
 
 ---
 

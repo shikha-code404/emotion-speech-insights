@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useSession } from "../state/session";
 import { VoiceResultCard } from "../components/VoiceResultCard";
 import { SurveyResultCard } from "../components/SurveyResultCard";
+import { SharePanel } from "../components/SharePanel";
 
 export default function Results() {
   const { voice, survey, modelInfo, loadModelInfo } = useSession();
@@ -18,7 +19,7 @@ export default function Results() {
         <h1 className="h1">Results</h1>
         <div className="card">
           <p className="text-ink-soft">
-            There are no results to show. Results are kept only until you leave this page, and nothing is saved.
+            There are no results to show. Results are kept only until you leave this page, and are not saved unless you choose to share one.
           </p>
           <div className="mt-4 flex flex-col gap-3 sm:flex-row">
             <Link to="/voice" className="btn-primary">
@@ -41,13 +42,18 @@ export default function Results() {
           {voice && survey
             ? "These are two separate checks that measure different things, so they are shown separately and never combined."
             : "Here is the result of the check you completed."}{" "}
-          They will be cleared when you leave this page.
+          They will be cleared from this page when you leave it.
         </p>
       </div>
 
       <div className={voice && survey ? "grid gap-6 lg:grid-cols-2 lg:items-start" : "grid gap-6"}>
         {voice && <VoiceResultCard result={voice.result} audioUrl={voice.audioUrl} labels={modelInfo?.labels ?? null} />}
-        {survey && <SurveyResultCard result={survey} />}
+        {survey && (
+          <div className="space-y-6">
+            <SurveyResultCard result={survey} />
+            <SharePanel result={survey} />
+          </div>
+        )}
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row">

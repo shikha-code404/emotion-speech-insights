@@ -115,6 +115,9 @@ class SurveyScoreResponse(BaseModel):
         ..., description="Subscales sharing the highest non-Normal band. More than one entry means a tie.")
     supportive_message: Optional[str] = None
     notice: str = SURVEY_NOTICE
+    share_token: Optional[str] = Field(
+        None, description="Signed copy of scores, bands and date, used only if the user chooses to share this "
+                          "result. Present only when accounts are set up. Nothing is saved until they share.")
 
 
 # ---------------------------------------------------------------------------

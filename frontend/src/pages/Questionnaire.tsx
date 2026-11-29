@@ -93,8 +93,8 @@ export default function Questionnaire() {
       </div>
 
       <ConsentCheckbox id="survey-consent" checked={consent} onChange={setConsent}>
-        I agree to send my answers to the server to be scored. I understand they are not stored, and that the result is a
-        self-report screening result, not a diagnosis.
+        I agree to send my answers to the server to be scored. I understand my answers are not stored, scores are saved
+        only if I later choose to share them, and the result is a self-report screening result, not a diagnosis.
       </ConsentCheckbox>
 
       {consent && (

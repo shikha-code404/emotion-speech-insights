@@ -25,3 +25,7 @@ frontend/playwright-report/
 
 # TypeScript build cache
 *.tsbuildinfo
+
+ml/artifacts/ser-w2v2-test/
+**/backbone/
+*.safetensors

@@ -98,3 +98,53 @@ class SurveyNotLoaded(SERError):
 class InvalidRequest(SERError):
     def __init__(self, detail: str) -> None:
         super().__init__(422, "invalid_request", detail)
+
+
+# ---------------------------------------------------------------------------
+# Accounts and sharing. Messages are fixed text: upstream details are never passed on.
+# ---------------------------------------------------------------------------
+
+class AccountsNotConfigured(SERError):
+    def __init__(self) -> None:
+        super().__init__(503, "accounts_not_configured", "Accounts and sharing are not set up on this server.")
+
+
+class AccountsUnavailable(SERError):
+    def __init__(self) -> None:
+        super().__init__(503, "accounts_unavailable", "The account service is not available. Please try again later.")
+
+
+class LoginRequired(SERError):
+    def __init__(self) -> None:
+        super().__init__(401, "login_required", "Please log in again.")
+
+
+class NotAllowed(SERError):
+    def __init__(self) -> None:
+        super().__init__(403, "not_allowed", "You do not have access to this.")
+
+
+class DoctorNotApproved(SERError):
+    def __init__(self) -> None:
+        super().__init__(403, "doctor_not_approved", "This professional account has not been approved.")
+
+
+class NotFound(SERError):
+    def __init__(self) -> None:
+        super().__init__(404, "not_found", "Not found.")
+
+
+class AlreadyShared(SERError):
+    def __init__(self) -> None:
+        super().__init__(409, "already_shared", "This result is already shared with that professional.")
+
+
+class InvalidShareToken(SERError):
+    def __init__(self) -> None:
+        super().__init__(422, "invalid_share_token",
+                         "This result can no longer be shared. Please take the questionnaire again.")
+
+
+class ConfirmationRequired(SERError):
+    def __init__(self) -> None:
+        super().__init__(400, "confirmation_required", "Type DELETE to confirm.")

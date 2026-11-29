@@ -47,6 +47,62 @@ const MESSAGES: Record<string, { title: string; hint: string }> = {
     title: "Something in the request wasn't right",
     hint: "Please try again. If it keeps happening, reload the page.",
   },
+  accounts_not_configured: {
+    title: "Accounts aren't set up yet",
+    hint: "Sharing and professional accounts are not available on this server. Both checks still work.",
+  },
+  accounts_unavailable: {
+    title: "The account service isn't available",
+    hint: "Please try again in a moment.",
+  },
+  login_required: {
+    title: "Please log in again",
+    hint: "Your session has ended.",
+  },
+  not_allowed: {
+    title: "You don't have access to this",
+    hint: "Log in with the right kind of account.",
+  },
+  doctor_not_approved: {
+    title: "This professional account isn't approved",
+    hint: "Please choose another professional, or wait for approval.",
+  },
+  not_found: {
+    title: "That item is no longer available",
+    hint: "It may have been revoked or already handled. Refresh to see the latest list.",
+  },
+  already_shared: {
+    title: "Already shared",
+    hint: "This result is already shared with that professional.",
+  },
+  invalid_share_token: {
+    title: "This result can't be shared any more",
+    hint: "Please take the questionnaire again, then share the new result.",
+  },
+  confirmation_required: {
+    title: "Confirmation needed",
+    hint: "Type DELETE exactly to confirm.",
+  },
+  invalid_credentials: {
+    title: "Email or password not recognised",
+    hint: "Check both and try again.",
+  },
+  user_already_exists: {
+    title: "That email already has an account",
+    hint: "Log in instead.",
+  },
+  weak_password: {
+    title: "Please choose a stronger password",
+    hint: "Use at least 8 characters that are hard to guess.",
+  },
+  email_not_confirmed: {
+    title: "Please confirm your email first",
+    hint: "Open the confirmation link we emailed you, then log in here.",
+  },
+  auth_failed: {
+    title: "That didn't work",
+    hint: "Check the details and try again.",
+  },
   network_error: {
     title: "We couldn't reach the server",
     hint: "Check your internet connection and try again.",

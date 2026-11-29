@@ -4,6 +4,9 @@ import { NotDiagnosisNote } from "./common";
 import { ClipboardIcon } from "./icons";
 import { useTheme } from "../state/theme";
 
+// DASS-21 band_index: 0 Normal, 1 Mild, 2 Moderate, 3 Severe, 4 Extremely Severe.
+const SEVERE = 3;
+
 // Band colours: a calm indigo/violet ramp from the theme palette. No red for any band; each band is always labelled in text.
 
 function BandScale({ s, max }: { s: SubscaleResult; max: number }) {
@@ -99,6 +102,16 @@ export function SurveyResultCard({ result }: { result: SurveyScoreResponse }) {
         <p className="mt-6 rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 text-teal-800" data-testid="supportive-message">
           {result.supportive_message}
         </p>
+      )}
+
+      {result.subscales.some((s) => s.band_index >= SEVERE) && (
+        <div className="mt-4" data-testid="talk-to-professional">
+          {/* A new tab keeps this result on screen; leaving the results page would clear it. */}
+          <a href={`${import.meta.env.BASE_URL}help`} target="_blank" rel="noopener" className="btn-primary">
+            Talk to a professional
+          </a>
+          <p className="mt-2 text-sm text-ink-muted">Opens in a new tab, with helplines at the top.</p>
+        </div>
       )}
 
       <p className="mt-5 text-sm text-ink-muted">{result.notice}</p>

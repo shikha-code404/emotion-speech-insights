@@ -11,7 +11,12 @@ import About from "./pages/About";
 import Privacy from "./pages/Privacy";
 import Research from "./pages/Research";
 import Team from "./pages/Team";
-import { CloseIcon, MenuIcon, MoonIcon, SunIcon, WaveIcon } from "./components/icons";
+import Help from "./pages/Help";
+import Account from "./pages/Account";
+import DoctorPage from "./pages/Doctor";
+import Admin from "./pages/Admin";
+import { AuthProvider } from "./state/auth";
+import { CloseIcon, MenuIcon, MoonIcon, SunIcon, UserIcon, WaveIcon } from "./components/icons";
 
 const APP_NAME = "EmoSpeech AI";
 
@@ -20,6 +25,7 @@ const NAV = [
   { to: "/about", label: "How it works" },
   { to: "/voice", label: "Voice Check" },
   { to: "/questionnaire", label: "Questionnaire" },
+  { to: "/help", label: "Get help" },
   { to: "/research", label: "Research" },
   { to: "/team", label: "Team" },
 ];
@@ -32,9 +38,13 @@ const TITLES: Record<string, string> = {
   "/privacy": "Privacy",
   "/research": "Research",
   "/team": "Team",
+  "/help": "Find professional help",
+  "/account": "My account",
+  "/doctor": "Professional dashboard",
+  "/admin": "Professional approvals",
 };
 
-const WIDE = new Set(["/", "/research", "/team"]);
+const WIDE = new Set(["/", "/research", "/team", "/help"]);
 
 /** Clears all results the moment the user navigates away from /results; sets the page title. */
 function RouteWatcher() {
@@ -83,7 +93,7 @@ function Header() {
           </span>
           {APP_NAME}
         </Link>
-        <nav aria-label="Main" className="hidden lg:block">
+        <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {NAV.map((n) => (
               <li key={n.to}>
@@ -95,13 +105,21 @@ function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <Link to="/voice" className="btn-primary hidden px-4 py-2 text-sm lg:inline-flex">
+          <Link to="/voice" className="btn-primary hidden px-4 py-2 text-sm xl:inline-flex">
             Try it
+          </Link>
+          <Link
+            to="/account"
+            aria-label="My account"
+            title="My account"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card/50 text-ink-soft transition hover:border-teal-400 hover:text-ink"
+          >
+            <UserIcon />
           </Link>
           <ThemeToggle />
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card/50 text-ink lg:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card/50 text-ink xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -112,7 +130,7 @@ function Header() {
         </div>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Main" className="border-t border-line/70 px-4 pb-4 pt-2 lg:hidden">
+        <nav id="mobile-nav" aria-label="Main" className="border-t border-line/70 px-4 pb-4 pt-2 xl:hidden">
           <ul className="space-y-1">
             {NAV.map((n) => (
               <li key={n.to}>
@@ -136,12 +154,13 @@ function Footer() {
     <footer className="border-t border-line/70">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-ink-muted sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-xl">
-          {APP_NAME} is an academic research prototype. Not a medical device and not a diagnosis. Nothing you record or
-          answer is stored.
+          {APP_NAME} is an academic research prototype. Not a medical device and not a diagnosis. Recordings and answers
+          are not stored; questionnaire scores are saved only if you choose to share them.
         </p>
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             <li><Link className="hover:text-ink" to="/results">Results</Link></li>
+            <li><Link className="hover:text-ink" to="/doctor">For professionals</Link></li>
             <li><Link className="hover:text-ink" to="/privacy">Privacy</Link></li>
             <li><Link className="hover:text-ink" to="/about">How it works</Link></li>
           </ul>
@@ -171,6 +190,10 @@ function Shell() {
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/research" element={<Research />} />
           <Route path="/team" element={<Team />} />
+          <Route path="/help" element={<Help />} />
+          <Route path="/account" element={<Account />} />
+          <Route path="/doctor" element={<DoctorPage />} />
+          <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>
@@ -182,6 +205,7 @@ function Shell() {
 export default function App() {
   return (
     <ThemeProvider>
+      <AuthProvider>
       <SessionProvider>
         <LazyMotion features={domAnimation} strict>
           <MotionConfig reducedMotion="user">
@@ -191,6 +215,7 @@ export default function App() {
           </MotionConfig>
         </LazyMotion>
       </SessionProvider>
+      </AuthProvider>
     </ThemeProvider>
   );
 }

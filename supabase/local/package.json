@@ -1,0 +1,8 @@
+{
+  "name": "local-supabase-stack-tools",
+  "private": true,
+  "description": "PostgreSQL binaries for the local test stack (Windows x64). Used by stack.py; not part of the app.",
+  "devDependencies": {
+    "@embedded-postgres/windows-x64": "17.12.0-beta.19"
+  }
+}

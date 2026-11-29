@@ -26,6 +26,16 @@ class Settings:
         # The API takes voice recordings: only named frontends may call it from a browser.
         raise ValueError("ALLOWED_ORIGINS must list exact origins, not '*'")
 
+    # Accounts and sharing (optional): all three must be set, otherwise those endpoints answer 503.
+    # The service role key bypasses Row Level Security. It stays on the server: never send or log it.
+    SUPABASE_URL: str = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
+    SUPABASE_ANON_KEY: str = os.getenv("SUPABASE_ANON_KEY", "").strip()
+    SUPABASE_SERVICE_ROLE_KEY: str = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+
+    @property
+    def accounts_enabled(self) -> bool:
+        return bool(self.SUPABASE_URL and self.SUPABASE_ANON_KEY and self.SUPABASE_SERVICE_ROLE_KEY)
+
     @property
     def max_upload_bytes(self) -> int:
         return self.MAX_UPLOAD_MB * 1024 * 1024

@@ -96,6 +96,85 @@ export interface SurveyScoreResponse {
   tied_states: string[];
   supportive_message: string | null;
   notice: string;
+  share_token?: string | null; // present only when accounts are set up
+}
+
+// ---------------------------------------------------------------------------
+// Professional support (backend/app/accounts.py)
+// ---------------------------------------------------------------------------
+
+export type Role = "user" | "doctor" | "admin";
+export type DoctorStatus = "pending" | "approved" | "rejected";
+
+export interface Professional {
+  id: string;
+  name: string;
+  profession: string;
+  registration_body: string;
+  registration_number: string;
+  city: string;
+  languages: string[];
+  contact_url: string;
+  verified: boolean;
+}
+
+export interface ProfessionalsResponse {
+  configured: boolean;
+  professionals: Professional[];
+}
+
+export interface Doctor {
+  id: string;
+  name: string;
+  profession: string;
+  registration_body: string;
+  registration_number: string;
+  city: string;
+}
+
+export interface Me {
+  id: string;
+  email: string;
+  role: Role;
+  doctor_status: DoctorStatus | null;
+  name: string | null;
+}
+
+export interface SharedScore {
+  subscale: string;
+  score: number;
+  band: string;
+}
+
+export interface Note {
+  label: string;
+  body: string;
+  created_at: string;
+}
+
+export interface MyShare {
+  id: string;
+  doctor_id: string;
+  doctor_name: string | null;
+  doctor_profession: string | null;
+  created_at: string;
+  revoked_at: string | null;
+  taken_on: string;
+  scores: SharedScore[];
+  notes: Note[];
+}
+
+export interface SharedResult {
+  share_id: string;
+  label: string;
+  taken_on: string;
+  scores: SharedScore[];
+  notes: Note[];
+}
+
+export interface AdminDoctors {
+  doctors: (Doctor & { status: DoctorStatus; created_at: string })[];
+  log: { doctor_id: string; doctor_name: string | null; action: string; created_at: string }[];
 }
 
 // ---------------------------------------------------------------------------

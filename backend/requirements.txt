@@ -3,3 +3,5 @@ fastapi==0.162.3
 uvicorn==0.54.0
 python-multipart==0.0.33
 httpx==0.28.1
+# Tests of the Supabase rules against a local PostgreSQL (see supabase/README.md)
+psycopg[binary]==3.3.9

@@ -34,14 +34,14 @@ function toApiError(status: number, body: unknown): ApiError {
   return new ApiError("unknown_error", `Unexpected response (${status})`, status);
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;
   try {
     res = await fetch(`${API_BASE}${path}`, init);
   } catch {
     throw new ApiError("network_error", "Could not reach the server.", 0);
   }
-  const body = await res.json().catch(() => null);
+  const body = res.status === 204 ? null : await res.json().catch(() => null);
   if (!res.ok) throw toApiError(res.status, body);
   return body as T;
 }
